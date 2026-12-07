@@ -114,3 +114,23 @@ ul.dash li::before{content:"";position:absolute;left:0;top:21px;width:18px;heigh
   .lesson h1{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* урок: аудио, серия, продажа клуба */
+.lesson .part{display:inline-block;margin-top:18px;background:#F6E6E2;color:#A3172A;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.lesson .audio{background:#17110F;border-radius:16px;padding:28px 24px}
+.lesson .audio audio{width:100%}
+.lesson .audio .meta{color:#C9A46A;font-size:14px;margin-top:10px}
+.sell{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;background:#17110F;color:#E9DEDA;border-radius:24px;padding:24px;margin:28px 0}
+.sell img{width:100%;border-radius:16px}
+.sell .pill{display:inline-block;background:#A3172A;color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.sell h2{font:800 24px/1.2 var(--sans);text-transform:uppercase;color:#fff;margin:14px 0 10px}
+.sell p{font-size:16px;margin:0 0 10px}
+.sell .price{color:#C9A46A;font-weight:800;margin:6px 0 16px}
+.sell .go{display:inline-block;background:#A3172A;color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px;padding:16px 28px;border-radius:999px}
+.sell .go:hover{background:#7A0F1E}
+.sell .note{font-size:14px;color:#B9AAA5;margin:12px 0 6px}
+.sell .more{color:#fff;font-weight:700;font-size:15px}
+.next{display:block;background:#fff;border-radius:16px;padding:18px 22px;text-decoration:none;font-weight:700;font-size:18px}
+.next span{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.next:hover{box-shadow:var(--shadow)}
+@media (max-width:760px){.sell{grid-template-columns:1fr;padding:18px}.sell .go{display:block;text-align:center}}
