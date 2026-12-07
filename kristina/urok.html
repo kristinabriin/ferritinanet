@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Урок — Кристина Бриин</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Prata&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <div class="wrap lesson" id="root"></div>
@@ -25,6 +25,7 @@ else {
   const next = u.seria ? seria.find(x => x.seria === u.seria + 1) : null;
   const part = u.seria ? `<div class="part">Часть ${u.seria} из ${seria.length} · бесплатное обучение «Оплаты каждый день»</div>` : '';
   root.innerHTML = `
+    <a class="home" href="./#klub"><span class="logo dark" aria-label="EXPERTA — club by Kristina Briin"><b>E<i>X</i>PERTA</b><small>Club by Kristina Briin</small></span></a>
     <a class="back" href="./#uroki">← Все уроки</a>
     ${part}
     <h1>${u.title}</h1>
@@ -33,7 +34,7 @@ else {
     <section class="sell">
       <img src="img/experta-cover.jpg" alt="EXPERTA.club — клуб нейросети для экспертов">
       <div>
-        <span class="pill">Клуб EXPERTA</span>
+        <span class="logo light" aria-label="EXPERTA — club by Kristina Briin"><b>E<i>X</i>PERTA</b><small>Club by Kristina Briin</small></span>
         <h2>Посмотрели урок? Теперь сделайте это у себя — без вашего участия</h2>
         <p>${KLUB.sub}. ${KLUB.text}</p>
         <div class="price">${KLUB.price}</div>

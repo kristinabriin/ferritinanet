@@ -134,3 +134,19 @@ ul.dash li::before{content:"";position:absolute;left:0;top:21px;width:18px;heigh
 .next span{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-bottom:4px}
 .next:hover{box-shadow:var(--shadow)}
 @media (max-width:760px){.sell{grid-template-columns:1fr;padding:18px}.sell .go{display:block;text-align:center}}
+
+/* логотип EXPERTA (как в klub/logo: Cinzel, X акцентом, подпись Manrope с разрядкой) */
+.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
+.logo b{font:500 24px/1 'Cinzel',Georgia,serif;letter-spacing:.06em;color:#2E2A28}
+.logo b i{font-style:normal;color:#9C6B5E}
+.logo small{font:500 7.5px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#9C6B5E;margin-top:5px;padding-left:.32em}
+.logo.light b{color:#F7F1EE}.logo.light b i,.logo.light small{color:#D9B3A4}
+.logo.big b{font-size:44px}.logo.big small{font-size:12px;margin-top:10px}
+.logo.big{margin-bottom:26px;align-self:flex-start}
+.logo.center{align-self:center;margin:0 auto 36px}
+.brand{display:flex;align-items:center}
+.home{display:inline-block;margin-bottom:22px}
+.lesson .back{display:block}
+.sell .logo{align-items:flex-start}.sell .logo small{padding-left:0}
+.klub .logo{margin-bottom:14px;align-items:flex-start}.klub .logo small{padding-left:0}
+@media (max-width:760px){.logo.big b{font-size:34px}.logo.big small{font-size:10px}}
