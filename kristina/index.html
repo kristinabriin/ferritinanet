@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Prata&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="klub.css?v=3">
+<link rel="stylesheet" href="klub.css?v=4">
 </head>
 <body>
 <header class="bar">
@@ -55,6 +55,10 @@
         <div><div class="ring" style="--p:100"><b class="num">9</b></div><span>веток в день без меня</span></div>
       </div>
     </div>
+  </section>
+
+  <section class="wide" style="margin-bottom:72px">
+    <a class="banner" href="#sistema"><b>Вся система продвижения и своя онлайн-школа — за 5&nbsp;000&nbsp;₽ в&nbsp;месяц</b><span>Продуктовая линейка, продукт на автомате, дорогой флагман, группы и отдел из ИИ-ассистентов →</span></a>
   </section>
 
   <section class="blk" style="padding-top:0">
@@ -241,13 +245,32 @@
     </div>
   </section>
 
+  <section class="blk" id="sistema" style="padding-top:0">
+    <div class="wide">
+      <div class="school">
+        <p class="pre light">Главное, ради чего стоит вступить</p>
+        <h2>EXPERTA — единственное место, где за 5&nbsp;000&nbsp;₽ вы получаете <em>всю систему продвижения</em></h2>
+        <p class="lead2">Я положила в клуб все свои знания по обучению экспертов и созданию онлайн-школ. Шаг за шагом вы выстраиваете свою онлайн-школу:</p>
+        <ol class="build">
+          <li><b>Продуктовая линейка</b><span>от первой покупки до дорогого продукта</span></li>
+          <li><b>Продукт на автомате</b><span>который продаётся сам, без вашего участия</span></li>
+          <li><b>Дорогой флагман</b><span>ваш главный продукт с высоким чеком</span></li>
+          <li><b>Группы</b><span>ведёте сразу многих клиентов, а не каждого по одному</span></li>
+          <li><b>Вся система продвижения</b><span>блог, воронки, лид-магниты, продажи</span></li>
+        </ol>
+        <p class="lead2">То, за что другие платят продюсеру и маркетологу сотни тысяч. Здесь — 5&nbsp;000&nbsp;₽ в&nbsp;месяц.</p>
+        <div class="cta"><a class="kbtn light" data-buy>Вступить в EXPERTA</a><p class="knote" data-note></p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="wide">
     <div class="offer">
       <div class="pic"><img src="img/experta-desk.jpg" alt="EXPERTA.club — AI как инструмент для роста бизнеса"></div>
       <div class="txt">
         <span class="pill">Клуб</span>
-        <h2>Именно это вы делаете в EXPERTA</h2>
-        <p>EXPERTA — единственное место, где за 5 000 ₽ в месяц вы проходите весь путь эксперта: от первых клиентов из блога до своей онлайн-школы. Позиционирование, продукт, блог, воронка, продажи. То, за что другие платят продюсеру и маркетологу сотни тысяч. Ах да, ещё и отдел СММ и маркетинга из ИИ-ассистентов: ставите агента — он уже полностью обучен вести ваш Threads на миллионы просмотров.</p>
+        <h2>А блог за вас ведёт отдел СММ и маркетинга</h2>
+        <p>Ах да, в клубе у вас ещё и отдел СММ и маркетинга из ИИ-ассистентов: ставите агента — он уже полностью обучен вести ваш Threads на миллионы просмотров.</p>
         <h3 style="color:#fff;margin-top:32px">Ваши первые 7 дней</h3>
         <div class="days">
           <div><b>День 1</b><span>ассистент поставлен и знает вас</span></div>
@@ -393,7 +416,7 @@ function show(t) {
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === t));
 }
 tabs.forEach(b => b.onclick = () => { show(b.dataset.t); history.replaceState(null, '', '#' + b.dataset.t); window.scrollTo({top:0}); });
-if (location.hash && $(location.hash.slice(1))) show(location.hash.slice(1));
+if (location.hash && $(location.hash.slice(1)) && $(location.hash.slice(1)).classList.contains('panel')) show(location.hash.slice(1));
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); show(g.dataset.go); history.replaceState(null, '', '#' + g.dataset.go); window.scrollTo({top:0,behavior:'smooth'}); } });
 document.querySelectorAll('[data-buy]').forEach(a => { a.href = KLUB.url; a.target = '_blank'; a.rel = 'noopener'; });
 document.querySelectorAll('[data-note]').forEach(p => p.textContent = KLUB.note);

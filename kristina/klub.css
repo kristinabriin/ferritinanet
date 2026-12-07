@@ -258,3 +258,30 @@
 .k .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto;align-items:start}
 .k .pair figure{margin:0}
 @media (max-width:760px){.k .pair{grid-template-columns:1fr}}
+/* оффер: вся система */
+.k .school{background:var(--black);color:#E9DEDA;border-radius:36px;padding:64px 64px 56px;position:relative;overflow:hidden}
+.k .school::before{content:"";position:absolute;left:-140px;bottom:-140px;width:380px;height:380px;border-radius:50%;border:2px solid rgba(201,164,106,.45)}
+.k .school h2{color:#fff;font-size:38px}
+.k .school h2 em{color:var(--gold)}
+.k .pre.light{color:var(--gold)}
+.k .lead2{font-size:20px;text-align:center;max-width:720px;margin:0 auto 28px}
+.k .build{list-style:none;counter-reset:b;padding:0;margin:0 auto 36px;max-width:860px;display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.k .build li{counter-increment:b;background:rgba(255,255,255,.06);border:1px solid rgba(201,164,106,.35);border-radius:20px;padding:20px 22px 20px 78px;position:relative}
+.k .build li::before{content:counter(b);position:absolute;left:20px;top:50%;margin-top:-21px;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font:800 18px/42px 'Manrope',sans-serif;text-align:center}
+.k .build li:last-child{grid-column:1/-1;background:var(--red);border-color:var(--red)}
+.k .build li:last-child::before{background:#fff;color:var(--red)}
+.k .build b{display:block;color:#fff;text-transform:uppercase;font-size:18px}
+.k .build span{font-size:15px;color:#CFC2BE}
+.k .build li:last-child span{color:#FFE3DD}
+.k .school .knote{color:#B9AAA5}
+.k .banner{display:block;background:var(--red);color:#fff;text-decoration:none;border-radius:24px;padding:26px 32px;text-align:center;box-shadow:0 20px 40px -24px rgba(163,23,42,.8)}
+.k .banner b{display:block;font-size:24px;text-transform:uppercase;line-height:1.25}
+.k .banner span{display:block;font-size:16px;color:#FFE3DD;margin-top:8px}
+.k .banner:hover{background:var(--red-d)}
+@media (max-width:760px){
+  .k .school{padding:40px 20px 32px;border-radius:26px}
+  .k .school h2{font-size:26px}
+  .k .lead2{font-size:17px}
+  .k .build{grid-template-columns:1fr}
+  .k .banner{padding:22px 18px}.k .banner b{font-size:19px}
+}
