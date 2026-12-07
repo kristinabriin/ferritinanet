@@ -1,50 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок — Кристина Бриин</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Prata&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
-</head>
-<body>
-<div class="wrap lesson" id="root"></div>
-<script src="data.js?v=8"></script>
-<script>
-const id = new URLSearchParams(location.search).get('id');
-const u = UROKI.find(x => x.id === id);
-const root = document.getElementById('root');
-if (!u || !(u.yt || u.audio)) { location.replace('./'); }
-else {
-  document.title = u.title + ' — Кристина Бриин';
-  const media = u.yt
-    ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${u.yt}?rel=0" title="${u.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
-    : `<div class="audio"><audio controls preload="none" src="${u.audio}"></audio><div class="meta">${u.kind || 'Подкаст'} · ${u.len}</div></div>`;
-  const seria = UROKI.filter(x => x.seria).sort((a, b) => a.seria - b.seria);
-  const next = u.seria ? seria.find(x => x.seria === u.seria + 1) : null;
-  const part = u.seria ? `<div class="part">Часть ${u.seria} из ${seria.length} · бесплатное обучение «Оплаты каждый день»</div>` : '';
-  root.innerHTML = `
-    <a class="home" href="./#klub"><span class="logo dark" aria-label="EXPERTA — club by Kristina Briin"><b>E<i>X</i>PERTA</b><small>Club by Kristina Briin</small></span></a>
-    <a class="back" href="./#uroki">← Все уроки</a>
-    ${part}
-    <h1>${u.title}</h1>
-    ${media}
-    <div class="learn"><h2>Что узнаете</h2><ul>${u.learn.map(l => `<li>${l}</li>`).join('')}</ul></div>
-    <section class="sell">
-      <img src="img/experta-cover.jpg" alt="EXPERTA.club — клуб нейросети для экспертов">
-      <div>
-        <span class="logo light" aria-label="EXPERTA — club by Kristina Briin"><b>E<i>X</i>PERTA</b><small>Club by Kristina Briin</small></span>
-        <h2>Посмотрели урок? Теперь сделайте это у себя — без вашего участия</h2>
-        <p>${KLUB.sub}. ${KLUB.text}</p>
-        <div class="price">${KLUB.price}</div>
-        <a class="go" href="${KLUB.url}" target="_blank" rel="noopener">${KLUB.button}</a>
-        <p class="note">${KLUB.note}</p>
-        <a class="more" href="./#klub">Что внутри клуба →</a>
-      </div>
-    </section>
-    ${next ? `<a class="next" href="urok.html?id=${next.id}"><span>Следующая часть ${next.seria} из ${seria.length}</span>${next.title} →</a>` : ''}`;
-}
-</script>
-</body>
-</html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Клуб EXPERTA — Кристина Бриин</title>
+<link rel="canonical" href="https://kristinabriin.com/urok.html">
+<meta http-equiv="refresh" content="0; url=https://kristinabriin.com/urok.html">
+<script>location.replace('https://kristinabriin.com/urok.html' + location.search + location.hash);</script>
+</head><body><p>Сайт переехал: <a href="https://kristinabriin.com/urok.html">kristinabriin.com</a></p></body></html>
