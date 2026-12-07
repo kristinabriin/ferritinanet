@@ -64,9 +64,6 @@ const ASSISTENT_SKORO = [
 
 const PROGRAMMY = [
   { title: "Клуб EXPERTA", price: "5 000 ₽ в месяц", text: "Команда ИИ-ассистентов ведёт ваш блог без вашего участия. Эфир каждую неделю.", url: KLUB.url, button: "Узнать на эфире" },
-  { title: "Система эксперта своими руками", text: "16 модулей за 6 недель: от шапки профиля до первой группы и воронки.", url: "https://kristinabriin.com/p/sistema-eksperta", button: "Открыть курс" },
-  { title: "Дорогой флагман", text: "5 шагов: как собрать и продать дорогую личную работу.", url: "https://kristinabriin.com/p/dorogoj-flagman", button: "Открыть курс" },
-  { title: "Запуск группы за 7 дней", text: "Готовые тексты на каждый день запуска.", url: "https://kristinabriin.com/p/zapusk-fmd", button: "Открыть курс" },
   { title: "Практикум «Claude вместо целого отдела»", price: "1 390 ₽", text: "От регистрации до системы с Threads, воронкой и ботом.", url: "https://kristinabriin.github.io/claude-system/", button: "Подробнее" }
 ];
 
