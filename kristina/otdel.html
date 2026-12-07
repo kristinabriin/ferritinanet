@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой отдел из ИИ-ассистентов — Кристина Бриин</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F1EE;--ink:#2E2A28;--wine:#9C6B5E;--gold:#C7A56A;--blush:#ECD9D2;--deep:#4A2E28;--muted:#6E625D;--line:#DCCFC7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1d1716;overflow:hidden;font-family:Manrope,system-ui,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--paper);padding:96px 120px;display:none;overflow:hidden}
+.slide.on{display:block}
+.slide.dark{background:var(--deep);color:var(--paper)}
+.slide.blush{background:var(--blush)}
+h1,h2,.serif{font-family:Prata,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:92px;line-height:1.02}
+h2{font-size:64px;line-height:1.08;max-width:1150px}
+p{font-size:26px;line-height:1.5;max-width:62ch}
+.lead{font-size:30px;line-height:1.45;color:var(--muted);margin-top:28px}
+.dark .lead{color:#d9c6bf}
+.foot{position:absolute;left:120px;bottom:56px;font-size:18px;color:var(--muted)}
+.dark .foot{color:#b89a90}
+
+/* 1. обложка */
+.cover{display:grid;grid-template-columns:1fr 520px;gap:80px;align-items:center;height:100%}
+.cover .who{font-size:24px;color:var(--wine);margin-bottom:36px}
+.cover h1{font-size:104px}
+.cover .lead{max-width:30ch}
+.arch{width:520px;height:700px;border-radius:260px 260px 0 0;overflow:hidden;background:var(--blush);position:relative}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.arch::after{content:"";position:absolute;inset:14px;border:1.5px solid var(--gold);border-radius:246px 246px 0 0;border-bottom:0;pointer-events:none}
+
+/* 2. цитата */
+.quote{display:flex;flex-direction:column;justify-content:center;height:100%}
+.quote .mark{font-family:Prata,serif;font-size:220px;line-height:.6;color:var(--wine);height:110px}
+.quote h2{font-size:76px;max-width:1250px}
+.quote h2 span{color:#d9c6bf}
+
+/* 3. знакомо */
+.was{margin-top:56px;display:flex;flex-direction:column;gap:26px}
+.was div{font-size:38px;font-family:Prata,serif;position:relative;width:max-content;color:var(--muted)}
+.was div::after{content:"";position:absolute;left:-6px;right:-6px;top:54%;height:3px;background:var(--wine);transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.slide.on .was div::after{transform:scaleX(1)}
+.was div:nth-child(2)::after{transition-delay:.35s}.was div:nth-child(3)::after{transition-delay:.7s}
+.punch{margin-top:64px;font-size:34px;max-width:40ch;line-height:1.4}
+
+/* 4. threads */
+.big9{position:absolute;right:90px;top:40px;font-family:Prata,serif;font-size:560px;line-height:1;color:var(--wine);letter-spacing:-.04em}
+.t4{position:relative;max-width:700px;display:flex;flex-direction:column;justify-content:center;height:100%}
+.t4 .scream{font-family:Prata,serif;font-size:56px;color:var(--wine);margin-top:40px;letter-spacing:.02em}
+
+/* 5. поиски */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:100px;height:100%;align-items:center}
+.price-x{font-family:Prata,serif;font-size:120px;line-height:1;position:relative;width:max-content;color:#b89a90}
+.price-x::after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:5px;background:var(--gold);transform:rotate(-4deg)}
+.split small{display:block;font-size:24px;color:#b89a90;margin-top:22px}
+
+/* 6. штат */
+.org{margin-top:44px;position:relative}
+.org .me{display:flex;align-items:center;gap:22px;margin:0 auto;width:max-content}
+.org .me img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--gold)}
+.org .me b{font-family:Prata,serif;font-size:36px;font-weight:400;display:block}
+.org .me span{font-size:20px;color:var(--muted)}
+.wires{height:56px;margin:18px 230px 0;border:2px solid var(--wine);border-bottom:0;border-radius:14px 14px 0 0;position:relative}
+.wires::before{content:"";position:absolute;left:50%;top:-20px;height:20px;border-left:2px solid var(--wine)}
+.depts{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.dept{background:#fff;border-radius:6px;padding:30px 34px;border-top:6px solid var(--wine)}
+.dept h3{font-family:Prata,serif;font-weight:400;font-size:34px;margin-bottom:16px}
+.dept li{list-style:none;font-size:22px;padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.dept li:last-child{border:0}.dept li i{font-style:normal;color:var(--muted);font-size:18px}
+
+/* 7-9. пропуска */
+.dhead{display:flex;justify-content:space-between;align-items:flex-end}
+.dhead .n{font-size:22px;color:var(--muted)}
+.badges{display:flex;gap:34px;margin-top:70px;align-items:flex-start}
+.badge{flex:1;max-width:460px;background:#fff;border-radius:22px;padding:58px 36px 34px;position:relative;box-shadow:0 1px 0 var(--line),0 30px 60px -36px rgba(74,46,40,.45);transform:translateY(-14px);opacity:0;transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.slide.on .badge{transform:none;opacity:1}
+.slide.on .badge:nth-child(2){transition-delay:.12s}.slide.on .badge:nth-child(3){transition-delay:.24s}.slide.on .badge:nth-child(4){transition-delay:.36s}
+.badge::before{content:"";position:absolute;top:20px;left:50%;width:70px;height:12px;margin-left:-35px;border-radius:6px;background:var(--paper);box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.badge::after{content:"";position:absolute;top:-70px;left:50%;height:96px;border-left:3px solid var(--gold)}
+.badge .role{font-size:18px;color:var(--wine)}
+.badge h3{font-family:Prata,serif;font-weight:400;font-size:44px;line-height:1.05;margin:8px 0 18px}
+.badge .shift{display:inline-block;background:var(--blush);border-radius:40px;padding:7px 16px;font-size:18px;font-weight:500;margin-bottom:20px}
+.badge p{font-size:21px;line-height:1.5;color:#4a423f}
+.badges.four .badge{padding:52px 28px 28px}.badges.four h3{font-size:36px}.badges.four p{font-size:19px}
+.honest{margin-top:54px;font-family:Prata,serif;font-size:34px;max-width:none;color:var(--wine)}
+
+/* 10. день */
+.timeline{margin-top:110px;position:relative;height:200px}
+.timeline .axis{position:absolute;left:0;right:0;top:80px;height:2px;background:var(--line)}
+.tick{position:absolute;top:66px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 8px var(--paper)}
+.hour{position:absolute;top:120px;font-size:22px;color:var(--muted);transform:translateX(-50%)}
+.block{position:absolute;top:0;font-family:Prata,serif;font-size:28px;transform:translateX(-50%);white-space:nowrap}
+.allday{margin-top:30px;font-size:26px;color:var(--muted)}
+.mine{margin-top:60px;display:flex;align-items:baseline;gap:28px}
+.mine b{font-family:Prata,serif;font-weight:400;font-size:84px;color:var(--wine)}
+.mine span{font-size:28px;max-width:24ch}
+
+/* 11. руками */
+.hands{display:grid;grid-template-columns:1fr 400px;gap:80px;margin-top:46px}
+.bars div{display:grid;grid-template-columns:440px 1fr 90px;align-items:center;gap:20px;padding:8px 0;font-size:21px}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--wine);width:calc(var(--m)/120*100%)}
+.bars em{font-style:normal;color:var(--muted);text-align:right}
+.total{background:var(--deep);color:var(--paper);border-radius:22px;padding:44px 40px;align-self:start}
+.total b{font-family:Prata,serif;font-weight:400;font-size:120px;line-height:1;display:block}
+.total span{font-size:24px;line-height:1.4;display:block;margin-top:10px;color:#d9c6bf}
+.total hr{border:0;border-top:1px solid #7a5a51;margin:30px 0}
+.total strong{font-family:Prata,serif;font-weight:400;font-size:36px;color:var(--gold);line-height:1.2;display:block}
+
+/* 13. путь */
+.path{display:grid;grid-template-columns:repeat(6,1fr);margin-top:90px;position:relative}
+.path::before{content:"";position:absolute;left:4%;right:8%;top:35px;height:2px;background:var(--wine)}
+.step{position:relative;padding-right:24px}
+.step .num{width:72px;height:72px;border-radius:50%;background:var(--paper);border:2px solid var(--wine);font-family:Prata,serif;font-size:30px;display:flex;align-items:center;justify-content:center;position:relative;color:var(--wine)}
+.step:last-child .num{background:var(--wine);color:#fff}
+.step h3{font-family:Prata,serif;font-weight:400;font-size:34px;margin:26px 0 10px}
+.step p{font-size:20px;color:var(--muted)}
+
+/* 14-15. результат */
+.res{display:grid;grid-template-columns:1fr 600px;gap:90px;height:100%;align-items:center}
+.figs div{padding:26px 0;border-bottom:1px solid var(--line)}
+.figs div:last-child{border:0}
+.figs b{font-family:Prata,serif;font-weight:400;font-size:96px;line-height:1;color:var(--wine);display:block}
+.figs span{font-size:24px;color:var(--muted)}
+.shot{background:#fff;border-radius:26px;padding:14px;box-shadow:0 40px 80px -40px rgba(74,46,40,.5)}
+.shot img{width:100%;display:block;border-radius:16px}
+.shot figcaption{font-size:18px;color:var(--muted);padding:14px 8px 4px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px}
+.cases .shot img{height:400px;object-fit:cover;object-position:top}
+.cases h3{font-family:Prata,serif;font-weight:400;font-size:62px;color:var(--wine);margin:18px 8px 0;line-height:1}
+.cases .shot div{font-size:22px;padding:6px 8px 6px}
+
+/* 16. клуб */
+.offer{display:grid;grid-template-columns:1fr 520px;gap:90px;height:100%;align-items:center}
+.offer img.logo{height:70px;margin-bottom:34px;filter:brightness(0) invert(1);opacity:.9}
+.offer ul{margin-top:34px}
+.offer li{list-style:none;font-size:25px;padding:11px 0 11px 40px;position:relative;line-height:1.4}
+.offer li::before{content:"";position:absolute;left:0;top:23px;width:20px;height:2px;background:var(--gold)}
+.card{background:var(--paper);color:var(--ink);border-radius:26px;padding:54px 48px}
+.card .price{font-family:Prata,serif;font-size:100px;line-height:1}
+.card .per{font-size:24px;color:var(--muted);margin:8px 0 30px}
+.card p{font-size:22px}
+.btn{display:block;margin-top:34px;background:var(--wine);color:#fff;text-decoration:none;text-align:center;border-radius:60px;padding:24px;font-size:24px;font-weight:700}
+.btn:hover{background:var(--deep)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.card small{display:block;text-align:center;font-size:18px;color:var(--muted);margin-top:16px}
+
+/* навигация */
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--gold);transition:width .3s}
+#count{position:fixed;right:22px;bottom:14px;font-size:14px;color:#b89a90;font-family:Manrope,sans-serif}
+#hint{position:fixed;left:22px;bottom:14px;font-size:13px;color:#7a6660}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<section class="slide">
+  <div class="cover">
+    <div>
+      <div class="who">Кристина Бриин, нутрициолог</div>
+      <h1>Мой отдел из ИИ-ассистентов</h1>
+      <p class="lead">Девять сотрудников ведут мой блог, общаются с людьми и продают. Я занимаюсь клиентами.</p>
+    </div>
+    <div class="arch"><img src="author.jpg" alt="Кристина Бриин"></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="quote">
+    <div class="mark">“</div>
+    <h2>Я не хочу быть маркетологом, продюсером и СММ-менеджером. <span>Я хочу быть просто экспертом.</span></h2>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Я жила ровно так же</h2>
+  <div class="was">
+    <div>Рилс по 5 часов: свет, дубли, монтаж, подписи</div>
+    <div>Сторис каждый день, потому что «надо быть на связи»</div>
+    <div>Посты ночью, после приёмов</div>
+  </div>
+  <p class="punch">А потом, когда падаешь без сил, тебе ещё и клиентов вести. Знакомо?</p>
+</section>
+
+<section class="slide blush">
+  <div class="big9">6–9</div>
+  <div class="t4">
+    <h2>Потом я пошла в Threads</h2>
+    <p class="lead">Новая соцсеть, где всё по-другому. Шапка, воронка, охваты. И правило, о котором говорят все: 6–9 веток в день. Каждый день.</p>
+    <div class="scream">АААААААА</div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="split">
+    <div>
+      <div class="price-x">1 200–1 500 $</div>
+      <small>столько просили айтишники за разработку «чего-то». Что именно, объяснить не могли</small>
+    </div>
+    <div>
+      <h2>По первому образованию я инженер</h2>
+      <p class="lead">Месяц искала, кто сделает это с помощью ИИ. Потом собрала отдел сама. Они пишут, публикуют, отвечают и считают. Не я.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Штат моего отдела</h2>
+  <div class="org">
+    <div class="me"><img src="author.jpg" alt=""><div><b>Я</b><span>принимаю клиентов</span></div></div>
+    <div class="wires"></div>
+    <div class="depts">
+      <div class="dept"><h3>Контент</h3><ul><li>Шпион <i>аналитика</i></li><li>Копирайтер <i>9 веток в день</i></li></ul></div>
+      <div class="dept"><h3>Общение</h3><ul><li>Комментатор <i>чужие ветки</i></li><li>Ответы <i>первый час</i></li><li>Плюсы и кодовые слова <i>выдача</i></li><li>Диалоги <i>до чек-апа</i></li></ul></div>
+      <div class="dept"><h3>Продажи</h3><ul><li>Утренний отчёт <i>8:00</i></li><li>Телеграм <i>канал и бот</i></li><li>Продавец <i>оплаты</i></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide blush">
+  <div class="dhead"><h2>Отдел контента</h2><span class="n">2 сотрудника</span></div>
+  <div class="badges">
+    <div class="badge"><div class="role">Отдел контента</div><h3>Шпион</h3><span class="shift">Смена: каждые 24 часа</span><p>Собирает аналитику по всей площадке: какие ветки залетели по моей теме и как люди формулируют свои запросы. Их же словами потом пишутся ветки, поэтому аудитория так откликается.</p></div>
+    <div class="badge"><div class="role">Отдел контента</div><h3>Копирайтер</h3><span class="shift">Смена: 9 веток в день</span><p>Получает данные от шпиона и пишет ветки строго по расписанию. Из моего банка фактов, моим голосом.</p></div>
+  </div>
+</section>
+
+<section class="slide blush">
+  <div class="dhead"><h2>Отдел общения</h2><span class="n">4 сотрудника</span></div>
+  <div class="badges four">
+    <div class="badge"><div class="role">Отдел общения</div><h3>Комментатор</h3><span class="shift">Чужие ветки</span><p>Комментирует ветки, где обсуждают мою тему. По технологии, которая сразу заводит человека в воронку.</p></div>
+    <div class="badge"><div class="role">Отдел общения</div><h3>Ответы</h3><span class="shift">Первый час</span><p>Отвечает людям под моими ветками, пока алгоритм решает, кому показывать дальше.</p></div>
+    <div class="badge"><div class="role">Отдел общения</div><h3>Плюсы и кодовые слова</h3><span class="shift">Под каждой веткой</span><p>Ловит «+» и кодовые слова, проверяет подписку и выдаёт людям обещанное.</p></div>
+    <div class="badge"><div class="role">Отдел общения</div><h3>Диалоги</h3><span class="shift">До чек-апа</span><p>Один факт, вопрос, переход к чек-апу. Люди отвечают ему как мне. И благодарят.</p></div>
+  </div>
+</section>
+
+<section class="slide blush">
+  <div class="dhead"><h2>Отдел продаж</h2><span class="n">3 сотрудника</span></div>
+  <div class="badges">
+    <div class="badge"><div class="role">Отдел продаж</div><h3>Утренний отчёт</h3><span class="shift">Каждое утро в 8:00</span><p>Сквозная аналитика: сколько пришли, подписались, зашли в воронку, забрали лид-магнит, какие ветки залетают, какие магниты работают лучше.</p></div>
+    <div class="badge"><div class="role">Отдел продаж</div><h3>Телеграм</h3><span class="shift">Канал и бот</span><p>Посты, рассылки, догрев, выдача чек-апа.</p></div>
+    <div class="badge"><div class="role">Отдел продаж</div><h3>Продавец</h3><span class="shift">Без выходных</span><p>Продаёт готовую программу и записывает на консультации и созвоны. Без меня.</p></div>
+  </div>
+  <p class="honest">Такую аналитику вам не сделает ни один маркетолог. И уж точно не каждое утро.</p>
+</section>
+
+<section class="slide">
+  <h2>Так выглядит день моего блога</h2>
+  <div class="timeline">
+    <div class="axis"></div>
+    <div class="block" style="left:12%">3 ветки утром</div>
+    <div class="block" style="left:50%">3 ветки днём</div>
+    <div class="block" style="left:88%">3 ветки вечером</div>
+    <div class="tick" style="left:6%"></div><div class="tick" style="left:12%"></div><div class="tick" style="left:18%"></div>
+    <div class="tick" style="left:44%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:56%"></div>
+    <div class="tick" style="left:82%"></div><div class="tick" style="left:88%"></div><div class="tick" style="left:94%"></div>
+    <div class="hour" style="left:2%">07:00</div><div class="hour" style="left:50%">14:00</div><div class="hour" style="left:98%">23:00</div>
+  </div>
+  <p class="allday">Между ветками весь день идут ответы на комментарии и личка, вечером разбор цифр.</p>
+  <div class="mine"><b>0 минут</b><span>моего времени. Всё это происходит без моего участия.</span></div>
+</section>
+
+<section class="slide">
+  <h2>А если делать это руками</h2>
+  <div class="hands">
+    <div class="bars">
+      <div><span>Собрать аналитику площадки</span><i style="--m:60"></i><em>1 ч</em></div>
+      <div><span>Придумать и написать 9 веток</span><i style="--m:120"></i><em>2 ч</em></div>
+      <div><span>Выложить 9 раз по расписанию</span><i style="--m:30"></i><em>30 мин</em></div>
+      <div><span>Ответить под своими в первый час</span><i style="--m:90"></i><em>1,5 ч</em></div>
+      <div><span>60 комментариев под чужими ветками</span><i style="--m:120"></i><em>2 ч</em></div>
+      <div><span>Проверить «+», выдать материалы</span><i style="--m:40"></i><em>40 мин</em></div>
+      <div><span>Личка: довести до чек-апа</span><i style="--m:40"></i><em>40 мин</em></div>
+      <div><span>Телеграм: канал и бот</span><i style="--m:30"></i><em>30 мин</em></div>
+      <div><span>Свести аналитику</span><i style="--m:60"></i><em>1 ч</em></div>
+    </div>
+    <div class="total"><b>≈ 10 ч</b><span>каждый день, без выходных. Между приёмами.</span><hr><strong>У отдела ассистентов — без вашего участия</strong></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="quote">
+    <h2>«Это же нейросеть, тексты одинаковые»</h2>
+    <p class="lead" style="font-size:34px;max-width:46ch">Нет. Это мой голос и мои факты. Ассистент не пишет «пост про железо». Он берёт факт из моего банка: мой ферритин, мой кофе, мои клиентки.</p>
+    <p class="lead">Ни диагнозов, ни дозировок, ни споров. Один факт и вопрос человеку.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Путь человека от ветки до оплаты</h2>
+  <div class="path">
+    <div class="step"><div class="num">1</div><h3>Ветка</h3><p>без ссылок, с вопросом</p></div>
+    <div class="step"><div class="num">2</div><h3>Шапка</h3><p>одна ссылка, на бота</p></div>
+    <div class="step"><div class="num">3</div><h3>Бот</h3><p>проверил подписку, выдал чек-ап</p></div>
+    <div class="step"><div class="num">4</div><h3>Чек-ап</h3><p>человек рассказывает про свою проблему</p></div>
+    <div class="step"><div class="num">5</div><h3>Созвон</h3><p>уже с картиной человека</p></div>
+    <div class="step"><div class="num">6</div><h3>Оплата</h3><p>программа или личная работа</p></div>
+  </div>
+  <p class="lead" style="margin-top:80px">Каждый шаг ведут ассистенты. Я подключаюсь на созвоне.</p>
+</section>
+
+<section class="slide">
+  <div class="res">
+    <div>
+      <h2 style="margin-bottom:30px">Мой результат за месяц</h2>
+      <div class="figs">
+        <div><b>1 млн</b><span>просмотров</span></div>
+        <div><b>+500</b><span>подписчиков</span></div>
+        <div><b>1 млн ₽</b><span>продаж моей программы по ферритину</span></div>
+      </div>
+    </div>
+    <figure class="shot"><img src="keisy/kristina.jpg" alt="Статистика Threads Кристины Бриин"><figcaption>Мой Threads: 1 млн недавних просмотров</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide blush">
+  <h2>Это работает не только у меня</h2>
+  <div class="cases">
+    <figure class="shot"><img src="keisy/chelpanova.jpg" alt="Статистика Натальи Челпановой"><h3>1,4 млн</h3><div>просмотров. Наталья Челпанова, косметолог</div></figure>
+    <figure class="shot"><img src="keisy/natela.jpg" alt="Статистика Нателы"><h3>1,8 млн</h3><div>просмотров. Натела</div></figure>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="offer">
+    <div>
+      <img class="logo" src="experta-logo.png" alt="EXPERTA">
+      <h2>Клуб EXPERTA: такой отдел для вашего блога</h2>
+      <ul>
+        <li>Ветки вашим голосом, из ваших фактов, 9 в день</li>
+        <li>Ответы под своими ветками и под чужими, где ищут вас</li>
+        <li>Личка, бот, чек-ап, догрев до созвона</li>
+        <li>Разбор цифр каждое утро</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="price">5 000 ₽</div>
+      <div class="per">в месяц</div>
+      <p>За первые 7 дней: ассистент поставлен, первая ветка вышла, пошли первые показы.</p>
+      <a class="btn" href="https://t.me/Kristina_Breen" target="_blank" rel="noopener">Вступить в EXPERTA</a>
+      <small>Напишите мне в Telegram — пришлю реквизиты на оплату</small>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<div id="bar"></div><div id="count"></div><div id="hint">← → листать, F — во весь экран</div>
+<script>
+const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${k})`}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+  document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+  document.getElementById('count').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();show(i);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);
+  else if(e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>{if(e.target.closest('a'))return;show(e.clientX>innerWidth/3?i+1:i-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(d<0?i+1:i-1);x0=null});
+</script>
+</body>
+</html>
