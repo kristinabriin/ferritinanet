@@ -252,3 +252,9 @@
 .bar .btn{background:#A3172A}.bar .btn:hover{background:#7A0F1E}
 .bar .tab.on{background:#17110F}
 .k .logo b{font-weight:500}
+.k .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto;align-items:start}
+.k .pair figure{margin:0}
+@media (max-width:760px){.k .pair{grid-template-columns:1fr}}
+.k .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto;align-items:start}
+.k .pair figure{margin:0}
+@media (max-width:760px){.k .pair{grid-template-columns:1fr}}
