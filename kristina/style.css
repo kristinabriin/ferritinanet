@@ -263,6 +263,7 @@ details p{padding:0 0 24px;color:var(--muted);margin:0}
   .hands,.price-wrap{grid-template-columns:1fr}
   .total{position:static}
   .traps{grid-template-columns:1fr}
+  .otdel-head{grid-template-columns:1fr;gap:28px}
   .bar .thr{display:none}
 }
 @media (max-width:760px){
