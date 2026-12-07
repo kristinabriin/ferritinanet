@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кристина Бриин — уроки и ИИ-ассистенты</title>
+<meta name="description" content="Нутрициолог. Создала команду нейроассистентов, которые ведут мой блог полностью без моего участия.">
+<meta property="og:title" content="Кристина Бриин — уроки и ИИ-ассистенты">
+<meta property="og:image" content="author.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <img class="ava" src="author.jpg" alt="Кристина Бриин">
+    <h1>Кристина Бриин</h1>
+    <p>Нутрициолог. Создала команду нейроассистентов, которые ведут мой блог полностью без моего участия.</p>
+    <div class="btns" id="kanaly-btns"></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-t="uroki">Уроки</button>
+    <button class="tab" data-t="assistent">Как это делает ассистент</button>
+    <button class="tab" data-t="programmy">Клуб и программы</button>
+    <button class="tab" data-t="raspisanie">Расписание</button>
+    <button class="tab" data-t="kanaly">Каналы</button>
+  </nav>
+
+  <section class="panel on" id="uroki"></section>
+  <section class="panel" id="assistent"></section>
+  <section class="panel" id="programmy"></section>
+  <section class="panel" id="raspisanie"></section>
+  <section class="panel" id="kanaly"></section>
+
+  <p class="foot">© Кристина Бриин</p>
+</div>
+<script src="data.js?v=1"></script>
+<script>
+const $ = s => document.getElementById(s);
+const th = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const byId = Object.fromEntries(UROKI.map(u => [u.id, u]));
+const link = u => u.url || `urok.html?id=${u.id}`;
+const ext = u => u.url ? ' target="_blank" rel="noopener"' : '';
+
+const klubCard = `<a class="klub" href="${KLUB.url}" target="_blank" rel="noopener">
+  <img src="experta-logo.png" alt="EXPERTA">
+  <h2>${KLUB.title}</h2><div>${KLUB.sub}</div>
+  <div class="price">${KLUB.price}</div><p>${KLUB.text}</p>
+  <span class="go">${KLUB.button}</span></a>`;
+
+function card(u, isNew, title) {
+  const thumb = u.yt ? `style="background-image:url(${th(u.yt)})"` : '';
+  const kind = u.kind || 'Урок';
+  return `<a class="card" href="${link(u)}"${ext(u)}>
+    <div class="th" ${thumb}></div>
+    <div><h3>${isNew ? '<span class="new">NEW</span>' : ''}${title || u.title}</h3>
+    <div class="meta">${kind} | Бесплатно, доступ навсегда${u.len ? ' · ' + u.len : ''}</div>
+    <div class="note">${u.note}</div></div></a>`;
+}
+
+$('uroki').innerHTML = klubCard + UROKI.map(u => card(u)).join('');
+
+$('assistent').innerHTML =
+  '<p class="lead">Короткие видео: я даю ассистенту задачу, и вы видите, что получилось. Вы сможете так же.</p>' +
+  ASSISTENT.map(a => card(byId[a.id], a.isNew, a.title)).join('') +
+  ASSISTENT_SKORO.map(t => `<div class="card soon"><div><h3>${t}</h3><div class="note">Скоро</div></div></div>`).join('');
+
+const box = p => `<div class="box"><h3>${p.title}</h3>${p.price ? `<div class="meta">${p.price}</div>` : ''}${p.date ? `<div class="meta">${p.date}</div>` : ''}<p>${p.text}</p><a class="go" href="${p.url}" target="_blank" rel="noopener">${p.button}</a></div>`;
+$('programmy').innerHTML = PROGRAMMY.map(box).join('');
+$('raspisanie').innerHTML = RASPISANIE.map(box).join('') +
+  '<p class="lead">Эфиры клуба EXPERTA — каждую неделю, только для участниц.</p>';
+$('kanaly').innerHTML = KANALY.map(k => `<a class="card" href="${k.url}" target="_blank" rel="noopener"><div><h3>${k.title}</h3><div class="note">${k.text}</div></div></a>`).join('');
+$('kanaly-btns').innerHTML = KANALY.map(k => `<a class="pill" href="${k.url}" target="_blank" rel="noopener">${k.title}</a>`).join('') +
+  `<a class="pill acc" href="${KLUB.url}" target="_blank" rel="noopener">Клуб EXPERTA</a>`;
+
+const tabs = document.querySelectorAll('.tab');
+function show(t) {
+  tabs.forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === t));
+}
+tabs.forEach(b => b.onclick = () => { show(b.dataset.t); history.replaceState(null, '', '#' + b.dataset.t); });
+if (location.hash && $(location.hash.slice(1))) show(location.hash.slice(1));
+</script>
+</body>
+</html>
