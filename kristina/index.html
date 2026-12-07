@@ -72,8 +72,8 @@ $('programmy').innerHTML = PROGRAMMY.map(box).join('');
 $('raspisanie').innerHTML = RASPISANIE.map(box).join('') +
   '<p class="lead">Эфиры клуба EXPERTA — каждую неделю, только для участниц.</p>';
 $('kanaly').innerHTML = KANALY.map(k => `<a class="card" href="${k.url}" target="_blank" rel="noopener"><div><h3>${k.title}</h3><div class="note">${k.text}</div></div></a>`).join('');
-$('kanaly-btns').innerHTML = KANALY.map(k => `<a class="pill" href="${k.url}" target="_blank" rel="noopener">${k.title}</a>`).join('') +
-  `<a class="pill acc" href="${KLUB.url}" target="_blank" rel="noopener">Клуб EXPERTA</a>`;
+$('kanaly-btns').innerHTML = `<a class="pill acc" href="${KLUB.url}" target="_blank" rel="noopener">Клуб EXPERTA</a>` +
+  KANALY.map(k => `<a class="pill" href="${k.url}" target="_blank" rel="noopener">${k.title}</a>`).join('');
 
 const tabs = document.querySelectorAll('.tab');
 function show(t) {
