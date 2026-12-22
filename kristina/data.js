@@ -77,6 +77,6 @@ const RASPISANIE = [
 
 const KANALY = [
   { title: "Threads", text: "@kristinabriin — блог, который ведут ассистенты", url: "https://www.threads.com/@kristinabriin" },
-  { title: "Telegram-канал", text: "t.me/nutribussy", url: "https://t.me/nutribussy" },
+  { title: "Telegram-канал", text: "Нутрициолог с клиентами", url: "https://t.me/+_hR-q6-etJs0MGNk" },
   { title: "YouTube", text: "Все уроки и эфиры", url: "https://www.youtube.com/@Kristina_Briin" }
 ];
